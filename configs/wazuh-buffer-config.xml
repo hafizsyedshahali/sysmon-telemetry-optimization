@@ -1,0 +1,39 @@
+<!--
+  Wazuh Windows agent: client_buffer fragment (sanitized excerpt)
+  ================================================================
+  Only the <client_buffer> block is published. The full agent configuration
+  holds the manager address, enrollment details and other environment-specific
+  settings, so it is deliberately left out.
+
+  ORIGINAL (from the exported baseline agent configuration, 2026-12-10):
+      <client_buffer>
+        <disabled>no</disabled>
+        <queue_size>5000</queue_size>
+        <events_per_second>500</events_per_second>
+      </client_buffer>
+
+  OPTIMIZED (applied 2026-12-23 and retained). Values as recorded in
+  evidence/benchmarks/benchmark-after-buffer.txt and
+  evidence/stress-tests/level1/e2e-level1-results.txt
+  (QueueSize = 20000, ForwardingEPS = 500). The modified agent configuration
+  file itself was not exported as standalone evidence.
+
+  Change: queue_size 5000 -> 20000 (4x capacity, +300%).
+          events_per_second unchanged at 500.
+
+  Placement: inside <ossec_config> in the agent's ossec.conf
+  (Windows default: C:\Program Files (x86)\ossec-agent\ossec.conf).
+  Restart the Wazuh agent service to apply. Test in a lab first.
+
+  Wazuh documents queue_size as 1-100000 and events_per_second as 0-1000
+  (0 = no limit). A bigger queue absorbs a longer burst but uses more agent
+  memory, and it only helps if the backlog actually forms in this buffer
+  (see docs/limitations.md).
+-->
+<ossec_config>
+  <client_buffer>
+    <disabled>no</disabled>
+    <queue_size>20000</queue_size>
+    <events_per_second>500</events_per_second>
+  </client_buffer>
+</ossec_config>

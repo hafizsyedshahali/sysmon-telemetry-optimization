@@ -1,0 +1,34 @@
+SYSMON TELEMETRY FILTERING ASSESSMENT
+Date: 2026-12-23 16:00:50
+
+Hypothesis V1:
+Decision: REJECTED
+Reason: Insufficient reduction.
+
+Hypothesis V2:
+Estimated overall baseline reduction: 8.42%
+Decision: DEFERRED
+Reason: Certificate and policy visibility risks.
+
+Hypothesis V3:
+Executable: vmtoolsd.exe
+Signature: Valid
+Publisher: Broadcom Inc.
+Version: 12.5.3.52671
+Recent profile reduction: 11.11%
+Original baseline reduction: 0.55%
+Decision: REJECTED
+Reason: Limited baseline benefit and visibility trade-off.
+
+WMI Named Pipes:
+Observed events: 138
+Pipes: srvsvc, wkssvc
+Decision: RETAIN
+Reason: Network investigation relevance.
+
+FINAL DECISION:
+Preserve existing Sysmon filtering configuration.
+Retain agent queue capacity of 20000.
+Retain forwarding limit of 500 EPS.
+
+Live Sysmon filtering changes: NONE

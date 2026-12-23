@@ -1,0 +1,96 @@
+"Id","RecordId","TimeCreated","LogName","Message"
+"3","163272","12/23/2026 4:01:37 PM","Microsoft-Windows-Sysmon/Operational","Network connection detected:
+RuleName: -
+UtcTime: 2026-12-23 10:45:09.044
+ProcessGuid: {GUID-01}
+ProcessId: 5772
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+User: <host>\<user>
+Protocol: tcp
+Initiated: true
+SourceIsIpv6: false
+SourceIp: <windows-endpoint-ip>
+SourceHostname: <host>.localdomain
+SourcePort: 60170
+SourcePortName: -
+DestinationIsIpv6: false
+DestinationIp: <wazuh-manager-ip>
+DestinationHostname: -
+DestinationPort: 1514
+DestinationPortName: -"
+"22","163270","12/23/2026 4:01:37 PM","Microsoft-Windows-Sysmon/Operational","Dns query:
+RuleName: -
+UtcTime: 2026-12-23 10:45:08.507
+ProcessGuid: {GUID-01}
+ProcessId: 5772
+QueryName: example.com
+QueryStatus: 0
+QueryResults: 104.20.23.154;
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+User: <host>\<user>"
+"13","162795","12/23/2026 4:01:28 PM","Microsoft-Windows-Sysmon/Operational","Registry value set:
+RuleName: -
+EventType: SetValue
+UtcTime: 2026-12-23 11:01:28.525
+ProcessGuid: {GUID-01}
+ProcessId: 5772
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+TargetObject: HKU\S-1-5-21-<redacted>-1001\Software\Policies\SOC-Lab\REGRESSION-20261223-160116\TelemetryTest
+Details: REGRESSION-20261223-160116
+User: <host>\<user>"
+"12","162794","12/23/2026 4:01:28 PM","Microsoft-Windows-Sysmon/Operational","Registry object added or deleted:
+RuleName: -
+EventType: CreateKey
+UtcTime: 2026-12-23 11:01:28.477
+ProcessGuid: {GUID-01}
+ProcessId: 5772
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+TargetObject: HKU\S-1-5-21-<redacted>-1001\Software\Policies\SOC-Lab\REGRESSION-20261223-160116
+User: <host>\<user>"
+"11","162789","12/23/2026 4:01:21 PM","Microsoft-Windows-Sysmon/Operational","File created:
+RuleName: -
+UtcTime: 2026-12-23 11:01:21.602
+ProcessGuid: {GUID-01}
+ProcessId: 5772
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+TargetFilename: C:\SOC-Lab\Sysmon\REGRESSION-20261223-160116\test-file.txt
+CreationUtcTime: 2026-12-23 11:01:21.602
+User: <host>\<user>"
+"1","162783","12/23/2026 4:01:21 PM","Microsoft-Windows-Sysmon/Operational","Process Create:
+RuleName: -
+UtcTime: 2026-12-23 11:01:21.572
+ProcessGuid: {GUID-02}
+ProcessId: 11992
+Image: C:\Windows\System32\cmd.exe
+FileVersion: 10.0.26100.9549 (WinBuild.160101.0800)
+Description: Windows Command Processor
+Product: Microsoft? Windows? Operating System
+Company: Microsoft Corporation
+OriginalFileName: Cmd.Exe
+CommandLine: ""C:\WINDOWS\system32\cmd.exe"" /c ""echo REGRESSION-20261223-160116""
+CurrentDirectory: C:\WINDOWS\system32\
+User: <host>\<user>
+LogonGuid: {GUID-03}
+LogonId: 0xE41F6
+TerminalSessionId: 1
+IntegrityLevel: High
+Hashes: SHA256=27ECB7025769382B16D5355983E8990F027D9F1F51C815B866B9A67CB234B4AE
+ParentProcessGuid: {GUID-01}
+ParentProcessId: 5772
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ParentCommandLine: ""C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"" 
+ParentUser: <host>\<user>"
+"11","162782","12/23/2026 4:01:16 PM","Microsoft-Windows-Sysmon/Operational","File created:
+RuleName: -
+UtcTime: 2026-12-23 11:01:16.284
+ProcessGuid: {GUID-01}
+ProcessId: 5772
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+TargetFilename: C:\SOC-Lab\Sysmon\REGRESSION-20261223-160116
+CreationUtcTime: 2026-12-23 11:01:16.284
+User: <host>\<user>"
+"4104","1912","12/23/2026 4:01:53 PM","Microsoft-Windows-PowerShell/Operational","Creating Scriptblock text (1 of 1):
+Write-Output 'SOC-Lab-REGRESSION-20261223-160116'
+
+ScriptBlock ID: GUID-04
+Path: "

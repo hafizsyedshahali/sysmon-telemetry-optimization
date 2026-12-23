@@ -1,0 +1,42 @@
+{
+  "level1": {
+    "events": 3000,
+    "endpoint_generation_span_s": 0.595,
+    "endpoint_generation_rate_per_s": 5046.1,
+    "last_arrival_after_first_event_s": 48.9,
+    "mean_arrival_rate_per_s": 61.4,
+    "peak_arrival_per_second": 79,
+    "lag_s": {
+      "min": 0.1,
+      "median": 24.0,
+      "max": 48.3
+    }
+  },
+  "level2": {
+    "events": 10000,
+    "endpoint_generation_span_s": 1.897,
+    "endpoint_generation_rate_per_s": 5272.0,
+    "last_arrival_after_first_event_s": 164.0,
+    "mean_arrival_rate_per_s": 61.0,
+    "peak_arrival_per_second": 82,
+    "lag_s": {
+      "min": 0.1,
+      "median": 81.1,
+      "max": 162.1
+    }
+  },
+  "level3": {
+    "events": 15000,
+    "endpoint_generation_span_s": 2.598,
+    "endpoint_generation_rate_per_s": 5773.4,
+    "last_arrival_after_first_event_s": 244.6,
+    "mean_arrival_rate_per_s": 61.3,
+    "peak_arrival_per_second": 81,
+    "lag_s": {
+      "min": 0.0,
+      "median": 120.9,
+      "max": 242.0
+    }
+  },
+  "_method": "Endpoint time = Sysmon data.win.system.systemTime; arrival time = Wazuh archive 'timestamp' (written by the manager). Lag assumes endpoint and manager clocks are aligned; minimum observed lag of ~0.0-0.1 s is consistent with, but does not prove, close alignment."
+}

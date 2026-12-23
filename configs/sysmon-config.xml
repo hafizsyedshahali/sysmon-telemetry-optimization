@@ -1,0 +1,51 @@
+<Sysmon schemaversion="4.91">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <CheckRevocation/>
+
+  <EventFiltering>
+
+    <ProcessCreate onmatch="exclude"/>
+
+    <FileCreateTime onmatch="exclude"/>
+
+    <NetworkConnect onmatch="exclude"/>
+
+    <ProcessTerminate onmatch="exclude"/>
+
+    <DriverLoad onmatch="exclude"/>
+
+    <CreateRemoteThread onmatch="exclude"/>
+
+    <RawAccessRead onmatch="exclude"/>
+
+    <ProcessAccess onmatch="include">
+      <TargetImage condition="end with">\lsass.exe</TargetImage>
+    </ProcessAccess>
+
+    <FileCreate onmatch="include">
+      <TargetFilename condition="contains">\Temp\</TargetFilename>
+      <TargetFilename condition="contains">\Downloads\</TargetFilename>
+      <TargetFilename condition="contains">\Startup\</TargetFilename>
+      <TargetFilename condition="contains">\SOC-Lab\</TargetFilename>
+    </FileCreate>
+
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+      <TargetObject condition="contains">\CurrentControlSet\Services\</TargetObject>
+      <TargetObject condition="contains">\Policies\</TargetObject>
+    </RegistryEvent>
+
+    <FileCreateStreamHash onmatch="exclude"/>
+
+    <PipeEvent onmatch="exclude"/>
+
+    <WmiEvent onmatch="exclude"/>
+
+    <DnsQuery onmatch="exclude"/>
+
+    <ProcessTampering onmatch="exclude"/>
+
+    <FileExecutableDetected onmatch="exclude"/>
+
+  </EventFiltering>
+</Sysmon>

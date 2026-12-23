@@ -1,0 +1,62 @@
+﻿[
+    {
+        "Channel":  "Microsoft-Windows-PowerShell/Operational",
+        "EventID":  4104,
+        "RecordID":  1912,
+        "TimeCreated":  "2026-12-23T16:01:53.3198077+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  11,
+        "RecordID":  162782,
+        "TimeCreated":  "2026-12-23T16:01:16.2887521+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  1,
+        "RecordID":  162783,
+        "TimeCreated":  "2026-12-23T16:01:21.5826972+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  11,
+        "RecordID":  162789,
+        "TimeCreated":  "2026-12-23T16:01:21.6134277+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  12,
+        "RecordID":  162794,
+        "TimeCreated":  "2026-12-23T16:01:28.4924574+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  13,
+        "RecordID":  162795,
+        "TimeCreated":  "2026-12-23T16:01:28.5415873+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  22,
+        "RecordID":  163270,
+        "TimeCreated":  "2026-12-23T16:01:37.0804165+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  3,
+        "RecordID":  163272,
+        "TimeCreated":  "2026-12-23T16:01:37.0969627+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  17,
+        "RecordID":  164402,
+        "TimeCreated":  "2026-12-23T16:03:13.3224237+05:00"
+    },
+    {
+        "Channel":  "Microsoft-Windows-Sysmon/Operational",
+        "EventID":  18,
+        "RecordID":  164403,
+        "TimeCreated":  "2026-12-23T16:03:13.3266695+05:00"
+    }
+]

@@ -1,0 +1,18 @@
+============================================================
+LEVEL 3 - END-TO-END VALIDATION
+============================================================
+Run ID: E2E-L3-20261223-154723
+Expected files: 15000
+Received events: 11332
+Unique record IDs: 11332
+Unique test files: 11332
+Duplicate record IDs: 0
+Missing files: 3668
+File coverage: 75.55 %
+JSON parse errors: 1
+Local SHA256: 71b33e9e5291b0ec5f8d6f4cc6dd9ffe4d49d9e90c1b68b821ca709709777e5a
+Server SHA256: 3e15c14b5fbe0ac0bbd6d86981469b1da9f41a9dcf30476d3a3896ecb1bc16aa
+Hash match: False
+First missing files: [11333, 11334, 11335, 11336, 11337, 11338, 11339, 11340, 11341, 11342, 11343, 11344, 11345, 11346, 11347, 11348, 11349, 11350, 11351, 11352]
+Final result: FAIL
+============================================================

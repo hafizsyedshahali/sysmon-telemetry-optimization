@@ -1,0 +1,7 @@
+15:51:17 | Received: 14319 | Missing: 681 | Coverage: 95.46% | JSON errors: 1
+15:51:27 | Received: 14939 | Missing: 61 | Coverage: 99.59% | JSON errors: 1
+15:51:37 | Received: 15000 | Missing: 0 | Coverage: 100.00% | JSON errors: 0
+15:51:48 | Received: 15000 | Missing: 0 | Coverage: 100.00% | JSON errors: 0
+15:51:58 | Received: 15000 | Missing: 0 | Coverage: 100.00% | JSON errors: 0
+15:52:08 | Received: 15000 | Missing: 0 | Coverage: 100.00% | JSON errors: 0
+15:52:18 | Received: 15000 | Missing: 0 | Coverage: 100.00% | JSON errors: 0

@@ -1,0 +1,26 @@
+===========================================================================
+SECURITY TELEMETRY - FINAL RECONCILIATION
+Date: 2026-12-23T16:04:48.494938
+Agent: <windows-agent> - Windows Endpoint
+===========================================================================
+Event    1 | Record 162783 | Process creation               | PASS
+Event    3 | Record 163272 | Network connection             | PASS
+Event   11 | Record 162782 | Directory creation             | PASS
+Event   11 | Record 162789 | File creation                  | PASS
+Event   12 | Record 162794 | Registry key creation          | PASS
+Event   13 | Record 162795 | Registry value modification    | PASS
+Event   17 | Record 164402 | Named pipe creation            | PASS
+Event   18 | Record 164403 | Named pipe connection          | PASS
+Event   22 | Record 163270 | DNS query                      | PASS
+Event 4104 | Record   1912 | PowerShell script logging      | PASS
+===========================================================================
+Expected records: 10
+Matched unique records: 10
+Missing records: 0
+Duplicate records: 0
+Expected categories: 9
+Verified categories: 9
+JSON parse errors: 0
+Delivery coverage: 100.00%
+Final result: PASS
+===========================================================================

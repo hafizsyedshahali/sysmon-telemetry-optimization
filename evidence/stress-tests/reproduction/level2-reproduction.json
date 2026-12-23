@@ -1,0 +1,44 @@
+{
+  "label": "Level 2 (reproduction)",
+  "generated_utc": "2026-12-23T11:47:09+00:00",
+  "tool": "reconcile-events.py",
+  "filter": {
+    "agent_id": "<windows-agent>",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "event_ids": [
+      "11"
+    ],
+    "contains": "E2E-L2-20261223-154223"
+  },
+  "archive_scan": {
+    "files": [
+      "archives.json (filtered extract of E2E-L* lines)"
+    ],
+    "lines_read": 28010,
+    "malformed_lines": 0,
+    "events_matching_filter": 10001,
+    "events_without_record_id": 0
+  },
+  "result": {
+    "expected_records": 10000,
+    "expected_manifest_duplicates": 0,
+    "observed_matching_filter": 10001,
+    "matched_unique_records": 10000,
+    "missing_records": 0,
+    "duplicate_records": 0,
+    "duplicate_extra_copies": 0,
+    "unexpected_records": 1,
+    "delivery_coverage_pct": 100.0,
+    "expected_sha256": "919cecb5f60697b6aa57033468e7c52b6c754dcc8362f104965e014ad028070e",
+    "matched_sha256": "919cecb5f60697b6aa57033468e7c52b6c754dcc8362f104965e014ad028070e",
+    "sha256_match": true,
+    "missing_sample": [],
+    "duplicate_sample": [],
+    "unexpected_sample": [
+      136833
+    ],
+    "reference_sha256": "919cecb5f60697b6aa57033468e7c52b6c754dcc8362f104965e014ad028070e",
+    "reference_sha256_match": true,
+    "unexpected_note": "The single unexpected record is the Event 11 for the run directory itself, created immediately before the first test file."
+  }
+}
