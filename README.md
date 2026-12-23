@@ -23,7 +23,7 @@ A Windows endpoint in my home SOC lab was flooding its Wazuh agent queue during 
 | Level 3 delayed delivery | Initially only 11,332 of 15,000 had arrived. All 15,000 arrived after **244.6 s**: a temporary backlog, not loss |
 | Delivery rate (measured from archive timestamps) | Steady **~61 events/s** in every run, about 8× below the 500 EPS limit |
 | Nine security telemetry categories (Sysmon 1/3/11/12/13/17/18/22, PowerShell 4104) | **10 of 10** records delivered, 9 of 9 categories |
-| Sysmon filtering hypotheses (V1–V3) | All rejected or deferred on visibility grounds. **No live exclusions deployed** |
+| Sysmon filtering hypotheses (V1–V3) | Rejected or deferred for low benefit or visibility cost. **No live exclusions deployed** |
 
 > **Scope:** "Zero loss" applies only to the selected, reconciled test events. No identical workload was run *before* the buffer change, and historical event loss was never quantified. See [Limitations](docs/limitations.md).
 
@@ -31,7 +31,7 @@ A Windows endpoint in my home SOC lab was flooding its Wazuh agent queue during 
 
 ## Problem statement
 
-Wazuh agents hold events in a bounded in-memory queue (`client_buffer`) before forwarding them to the manager at a capped rate. If a burst exceeds what the queue can hold, events can be dropped silently. Sysmon bursts are common: registry churn from Defender, Windows Update or VMware Tools can produce hundreds of events per second.
+Wazuh agents hold events in a bounded in-memory queue (`client_buffer`) before forwarding them to the manager at a capped rate. If a burst exceeds what the queue can hold, events can be lost before they reach the manager. The agent logs a warning, but nothing downstream in the SIEM shows the gap. Sysmon bursts are common: registry churn from Defender, Windows Update or VMware Tools can produce hundreds of events per second.
 
 On this endpoint:
 
@@ -47,7 +47,7 @@ On this endpoint:
 
 ```mermaid
 flowchart LR
-    subgraph HOST["MacBook Pro · VMware Fusion (isolated lab network)"]
+    subgraph HOST["MacBook Pro · VMware Fusion (private NAT lab network)"]
         direction LR
         subgraph WIN["Windows 11 endpoint (system under test)"]
             SYS["Sysmon<br/>Operational log"] --> EVT["Windows Event Log"]
