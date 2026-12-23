@@ -41,6 +41,13 @@ Describe 'verify-evidence.ps1' {
         $r.Output | Should -Match '2 checked, 2 OK, 0 problems'
     }
 
+    It 'sets $LASTEXITCODE to 0 on success when called in the same session' {
+        Invoke-Verify @('-BaseDirectory', $Dir, '-Mode', 'Create') | Out-Null
+        $global:LASTEXITCODE = $null
+        & $script:Verify -BaseDirectory $Dir | Out-Null
+        $LASTEXITCODE | Should -Be 0
+    }
+
     It 'detects a tampered file' {
         Invoke-Verify @('-BaseDirectory', $Dir, '-Mode', 'Create') | Out-Null
         Add-Content -LiteralPath (Join-Path $Dir 'a.txt') -Value 'tampered'

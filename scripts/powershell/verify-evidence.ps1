@@ -69,4 +69,5 @@ $results = foreach ($line in Get-Content -LiteralPath $manifestPath) {
 $results | Format-Table -AutoSize
 $bad = @($results | Where-Object Status -ne 'OK')
 Write-Output ("{0} checked, {1} OK, {2} problems" -f @($results).Count, (@($results).Count - $bad.Count), $bad.Count)
-if ($bad.Count) { exit 1 }
+# Always set an explicit exit code so callers can rely on $LASTEXITCODE.
+if ($bad.Count) { exit 1 } else { exit 0 }
