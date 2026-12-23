@@ -1,0 +1,120 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 458' width='860' height='458' role='img' aria-labelledby='t d' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<title id='t'>Security telemetry validation matrix</title><desc id='d'>Ten expected records across nine categories were found locally and in the Wazuh raw archive: 10 of 10 matched.</desc>
+<rect width='860' height='458' fill='#ffffff' rx='8'/>
+<text x='24.0' y='30.0' font-size='16' fill='#191919' text-anchor='start' font-weight='600'>9 of 9 security telemetry categories delivered: 10 of 10 records matched, 0 missing, 0 duplicates</text>
+<text x='24.0' y='50.0' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>Each record was produced on the endpoint, then found by record ID in the Wazuh raw archive</text>
+<text x='24.0' y='84.0' font-size='12' fill='#666666' text-anchor='start' font-weight='600'>Source</text>
+<text x='150.0' y='84.0' font-size='12' fill='#666666' text-anchor='start' font-weight='600'>Event ID</text>
+<text x='240.0' y='84.0' font-size='12' fill='#666666' text-anchor='start' font-weight='600'>Category</text>
+<text x='520.0' y='84.0' font-size='12' fill='#666666' text-anchor='start' font-weight='600'>Record ID</text>
+<text x='640.0' y='84.0' font-size='12' fill='#666666' text-anchor='start' font-weight='600'>Endpoint</text>
+<text x='750.0' y='84.0' font-size='12' fill='#666666' text-anchor='start' font-weight='600'>Manager</text>
+<line x1='24.0' y1='92.0' x2='836.0' y2='92.0' stroke='#666666' stroke-width='1'/>
+<rect x='24' y='94' width='812' height='30' fill='#f7f7f7'/>
+<text x='24.0' y='114.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='114.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>1</text>
+<text x='240.0' y='114.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Process creation</text>
+<text x='520.0' y='114.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>162783</text>
+<circle cx='647' cy='110' r='7' fill='#0aac23'/>
+<path d='M643.5,110 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='114.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='110' r='7' fill='#0aac23'/>
+<path d='M753.5,110 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='114.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<text x='24.0' y='144.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='144.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>3</text>
+<text x='240.0' y='144.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Network connection</text>
+<text x='520.0' y='144.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>163272</text>
+<circle cx='647' cy='140' r='7' fill='#0aac23'/>
+<path d='M643.5,140 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='144.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='140' r='7' fill='#0aac23'/>
+<path d='M753.5,140 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='144.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<rect x='24' y='154' width='812' height='30' fill='#f7f7f7'/>
+<text x='24.0' y='174.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='174.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>11</text>
+<text x='240.0' y='174.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Directory creation</text>
+<text x='520.0' y='174.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>162782</text>
+<circle cx='647' cy='170' r='7' fill='#0aac23'/>
+<path d='M643.5,170 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='174.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='170' r='7' fill='#0aac23'/>
+<path d='M753.5,170 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='174.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<text x='24.0' y='204.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='204.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>11</text>
+<text x='240.0' y='204.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>File creation</text>
+<text x='520.0' y='204.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>162789</text>
+<circle cx='647' cy='200' r='7' fill='#0aac23'/>
+<path d='M643.5,200 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='204.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='200' r='7' fill='#0aac23'/>
+<path d='M753.5,200 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='204.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<rect x='24' y='214' width='812' height='30' fill='#f7f7f7'/>
+<text x='24.0' y='234.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='234.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>12</text>
+<text x='240.0' y='234.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Registry key creation</text>
+<text x='520.0' y='234.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>162794</text>
+<circle cx='647' cy='230' r='7' fill='#0aac23'/>
+<path d='M643.5,230 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='234.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='230' r='7' fill='#0aac23'/>
+<path d='M753.5,230 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='234.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<text x='24.0' y='264.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='264.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>13</text>
+<text x='240.0' y='264.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Registry value modification</text>
+<text x='520.0' y='264.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>162795</text>
+<circle cx='647' cy='260' r='7' fill='#0aac23'/>
+<path d='M643.5,260 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='264.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='260' r='7' fill='#0aac23'/>
+<path d='M753.5,260 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='264.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<rect x='24' y='274' width='812' height='30' fill='#f7f7f7'/>
+<text x='24.0' y='294.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='294.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>17</text>
+<text x='240.0' y='294.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Named pipe creation</text>
+<text x='520.0' y='294.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>164402</text>
+<circle cx='647' cy='290' r='7' fill='#0aac23'/>
+<path d='M643.5,290 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='294.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='290' r='7' fill='#0aac23'/>
+<path d='M753.5,290 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='294.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<text x='24.0' y='324.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='324.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>18</text>
+<text x='240.0' y='324.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Named pipe connection</text>
+<text x='520.0' y='324.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>164403</text>
+<circle cx='647' cy='320' r='7' fill='#0aac23'/>
+<path d='M643.5,320 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='324.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='320' r='7' fill='#0aac23'/>
+<path d='M753.5,320 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='324.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<rect x='24' y='334' width='812' height='30' fill='#f7f7f7'/>
+<text x='24.0' y='354.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Sysmon</text>
+<text x='150.0' y='354.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>22</text>
+<text x='240.0' y='354.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>DNS query</text>
+<text x='520.0' y='354.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>163270</text>
+<circle cx='647' cy='350' r='7' fill='#0aac23'/>
+<path d='M643.5,350 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='354.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='350' r='7' fill='#0aac23'/>
+<path d='M753.5,350 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='354.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<text x='24.0' y='384.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>PowerShell</text>
+<text x='150.0' y='384.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>4104</text>
+<text x='240.0' y='384.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>PowerShell script logging</text>
+<text x='520.0' y='384.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>1912</text>
+<circle cx='647' cy='380' r='7' fill='#0aac23'/>
+<path d='M643.5,380 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='660.0' y='384.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<circle cx='757' cy='380' r='7' fill='#0aac23'/>
+<path d='M753.5,380 l2.5,2.5 l4.5,-5' stroke='#fff' stroke-width='1.8' fill='none'/>
+<text x='770.0' y='384.0' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Found</text>
+<text x='24.0' y='428.0' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Event 11 has two records (directory + file). Delivery of raw telemetry is not proof that a detection rule alerts on it.</text>
+<text x='24.0' y='444.0' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Sources: evidence/telemetry-validation/regression-final-manifest.csv and regression-final-reconciliation.txt</text>
+</svg>

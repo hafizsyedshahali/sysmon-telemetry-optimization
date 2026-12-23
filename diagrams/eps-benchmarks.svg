@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 330' width='860' height='330' role='img' aria-labelledby='t d' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<title id='t'>Local Sysmon benchmark windows</title><desc id='d'>Three observation windows: average EPS 12.14, 8.17, 0.77; peak EPS 279, 260, 52; registry share 30.2%, 35.8%, 59.8%.</desc>
+<rect width='860' height='330' fill='#ffffff' rx='8'/>
+<text x='24.0' y='30.0' font-size='16' fill='#191919' text-anchor='start' font-weight='600'>Local Sysmon volume in three observation windows (not a controlled comparison)</text>
+<text x='24.0' y='50.0' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>Background workload differed between windows, so the lower EPS cannot be credited to the buffer change.</text>
+<text x='24.0' y='76.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600'>Average EPS</text>
+<line x1='24.0' y1='270.0' x2='274.0' y2='270.0' stroke='#666666' stroke-width='1'/>
+<path d='M54.0,270.0 v-148.5 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v148.5 z' fill='#257de0'/>
+<text x='80.0' y='111.5' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>12.14</text>
+<text x='80.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Original</text>
+<path d='M134.0,270.0 v-98.7 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v98.7 z' fill='#257de0'/>
+<text x='160.0' y='161.3' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>8.17</text>
+<text x='160.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Post-buffer</text>
+<path d='M214.0,270.0 v-5.7 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v5.7 z' fill='#257de0'/>
+<text x='240.0' y='254.3' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>0.77</text>
+<text x='240.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Final</text>
+<text x='302.0' y='76.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600'>Peak EPS (1-s)</text>
+<line x1='302.0' y1='270.0' x2='552.0' y2='270.0' stroke='#666666' stroke-width='1'/>
+<path d='M332.0,270.0 v-148.5 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v148.5 z' fill='#257de0'/>
+<text x='358.0' y='111.5' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>279</text>
+<text x='358.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Original</text>
+<path d='M412.0,270.0 v-138.2 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v138.2 z' fill='#257de0'/>
+<text x='438.0' y='121.8' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>260</text>
+<text x='438.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Post-buffer</text>
+<path d='M492.0,270.0 v-24.4 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v24.4 z' fill='#257de0'/>
+<text x='518.0' y='235.6' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>52</text>
+<text x='518.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Final</text>
+<text x='580.0' y='76.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600'>Registry share %</text>
+<line x1='580.0' y1='270.0' x2='830.0' y2='270.0' stroke='#666666' stroke-width='1'/>
+<path d='M610.0,270.0 v-73.1 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v73.1 z' fill='#257de0'/>
+<text x='636.0' y='186.9' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>30.2%</text>
+<text x='636.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Original</text>
+<path d='M690.0,270.0 v-87.2 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v87.2 z' fill='#257de0'/>
+<text x='716.0' y='172.8' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>35.8%</text>
+<text x='716.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Post-buffer</text>
+<path d='M770.0,270.0 v-148.5 a4,4 0 0 1 4,-4 h44.0 a4,4 0 0 1 4,4 v148.5 z' fill='#257de0'/>
+<text x='796.0' y='111.5' font-size='12' fill='#191919' text-anchor='middle' font-weight='600'>59.8%</text>
+<text x='796.0' y='286.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>Final</text>
+<text x='24.0' y='314.0' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Windows: original 10 min (queue 5,000) · post-buffer 10 min (queue 20,000) · final 616.97 s. Sysmon config unchanged throughout.</text>
+</svg>
