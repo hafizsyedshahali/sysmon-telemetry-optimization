@@ -1,0 +1,161 @@
+# Continuous integration for the Sysmon telemetry optimization repository.
+#
+# Scope and safety:
+#   * Runs only offline checks against files in this repository: unit tests on
+#     synthetic fixtures, evidence-consistency tests, static analysis and SHA256
+#     verification of the published evidence.
+#   * Never contacts the SOC lab, never runs stress-test.ps1,
+#     telemetry-validation.ps1, benchmark.ps1 or cleanup-test-artifacts.ps1,
+#     and uses no secrets.
+#   * Least privilege: the token can only read repository contents, and
+#     checkout does not keep credentials.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PESTER_VERSION: "5.7.1"
+  PSSA_VERSION: "1.25.0"
+
+jobs:
+  python-tests:
+    name: Python ${{ matrix.python-version }} tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.14"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Byte-compile all Python sources (syntax check)
+        run: python -m compileall -q scripts/python tests diagrams/src
+
+      - name: Run unit and evidence-consistency tests
+        run: python -m unittest discover -s tests -v
+
+  evidence-integrity:
+    name: Evidence integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify public evidence SHA256 manifest
+        working-directory: evidence
+        run: sha256sum --strict -c integrity/PUBLIC-SHA256SUMS.txt
+
+      - name: Check every evidence file is listed in the manifest
+        working-directory: evidence
+        run: |
+          listed=$(sed 's|^[0-9a-f]\{64\}  \./||' integrity/PUBLIC-SHA256SUMS.txt | sort)
+          actual=$(find . -type f ! -path ./integrity/PUBLIC-SHA256SUMS.txt | sed 's|^\./||' | sort)
+          diff <(echo "$listed") <(echo "$actual")
+
+      - name: Verify unmodified files against the original endpoint and server manifests
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, sys
+          rows = list(csv.DictReader(open("evidence/integrity/provenance-map.csv")))
+          bad = 0
+          for r in rows:
+              if not r["transformation"].startswith("unmodified"):
+                  continue
+              h = hashlib.sha256(open(r["public_path"], "rb").read()).hexdigest()
+              ok = h == r["original_sha256"]
+              bad += not ok
+              print(("OK      " if ok else "FAILED  ") + r["public_path"])
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Validate XML configuration and charts
+        run: |
+          sudo apt-get install -y -qq libxml2-utils >/dev/null
+          xmllint --noout configs/*.xml diagrams/*.svg
+
+      - name: Charts regenerate identically from evidence
+        run: |
+          python3 diagrams/src/make_charts.py
+          git diff --exit-code -- diagrams/
+
+  powershell:
+    name: PowerShell (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest,  shell: pwsh,       label: "pwsh 7 / Linux" }
+          - { os: windows-latest, shell: pwsh,       label: "pwsh 7 / Windows" }
+          - { os: windows-latest, shell: powershell, label: "Windows PowerShell 5.1" }
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Pester and PSScriptAnalyzer
+        run: |
+          $ErrorActionPreference = 'Stop'
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          if ($PSVersionTable.PSVersion.Major -lt 6) {
+            Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force -Scope CurrentUser | Out-Null
+          }
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion $env:PESTER_VERSION -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -RequiredVersion $env:PSSA_VERSION -Scope CurrentUser -Force
+          "PowerShell $($PSVersionTable.PSVersion)"
+
+      - name: PSScriptAnalyzer (fail on errors and warnings)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module PSScriptAnalyzer -RequiredVersion $env:PSSA_VERSION
+          $findings = @(Invoke-ScriptAnalyzer -Path scripts/powershell, tests/powershell -Recurse -Severity Error, Warning)
+          $findings | Format-Table RuleName, Severity, ScriptName, Line, Message -AutoSize -Wrap
+          if ($findings.Count -gt 0) { throw "PSScriptAnalyzer reported $($findings.Count) finding(s)." }
+          'PSScriptAnalyzer: no errors or warnings.'
+
+      - name: Pester tests
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module Pester -RequiredVersion $env:PESTER_VERSION
+          $cfg = New-PesterConfiguration
+          $cfg.Run.Path = 'tests/powershell'
+          $cfg.Run.Exit = $true
+          $cfg.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $cfg
+
+      - name: Verify evidence with verify-evidence.ps1 (Windows checkout)
+        if: runner.os == 'Windows'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./scripts/powershell/verify-evidence.ps1 -BaseDirectory evidence -Manifest integrity/PUBLIC-SHA256SUMS.txt
+          if ($LASTEXITCODE -ne 0) { throw "Evidence verification failed on Windows checkout." }

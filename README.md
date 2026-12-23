@@ -2,6 +2,7 @@
 
 **A Wazuh-based SOC engineering lab**: investigating agent queue flooding, resizing the Windows agent buffer, and proving end-to-end delivery by reconciling record IDs.
 
+[![CI](https://github.com/hafizsyedshahali/sysmon-telemetry-optimization/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hafizsyedshahali/sysmon-telemetry-optimization/actions/workflows/ci.yml)
 ![Wazuh 4.14](https://img.shields.io/badge/Wazuh-4.14-1f6feb)
 ![Sysmon](https://img.shields.io/badge/Sysmon-schema%204.91-555)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)
@@ -271,6 +272,16 @@ python3 scripts/python/reconcile-events.py --help
 ```
 
 Full lab reproduction, including safety controls for high-volume tests, is in [docs/reproduction-guide.md](docs/reproduction-guide.md).
+
+**Continuous integration** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push and pull request. It covers:
+
+- Python tests on 3.9 and 3.14
+- Pester and PSScriptAnalyzer on PowerShell 7 (Linux and Windows) and Windows PowerShell 5.1
+- SHA256 verification of all published evidence against both the public and original manifests
+- XML validation
+- A check that the charts regenerate byte-identically from the evidence
+
+CI is offline. It never contacts a lab, runs no stress or telemetry-generating scripts, uses no secrets, and runs with a read-only token.
 
 ## Security considerations
 
