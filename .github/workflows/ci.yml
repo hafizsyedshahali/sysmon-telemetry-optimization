@@ -32,12 +32,16 @@ env:
 jobs:
   python-tests:
     name: Python ${{ matrix.python-version }} tests
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.14"]
+        include:
+          # Python 3.9 is end-of-life and has no build for ubuntu-latest (26.04);
+          # ubuntu-24.04 still provides 3.9.25.
+          - { python-version: "3.9",  os: ubuntu-24.04 }
+          - { python-version: "3.14", os: ubuntu-latest }
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -138,7 +142,9 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Import-Module PSScriptAnalyzer -RequiredVersion $env:PSSA_VERSION
-          $findings = @(Invoke-ScriptAnalyzer -Path scripts/powershell, tests/powershell -Recurse -Severity Error, Warning)
+          $findings = @(foreach ($dir in 'scripts/powershell', 'tests/powershell') {
+              Invoke-ScriptAnalyzer -Path $dir -Recurse -Severity Error, Warning
+          })
           $findings | Format-Table RuleName, Severity, ScriptName, Line, Message -AutoSize -Wrap
           if ($findings.Count -gt 0) { throw "PSScriptAnalyzer reported $($findings.Count) finding(s)." }
           'PSScriptAnalyzer: no errors or warnings.'
