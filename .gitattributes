@@ -1,0 +1,5 @@
+# Keep evidence byte-identical so published SHA256 hashes stay valid.
+evidence/** -text
+configs/sysmon-config.xml -text
+*.py text eol=lf
+*.md text eol=lf

@@ -1,0 +1,3 @@
+# The Python tooling uses only the standard library (Python 3.9+).
+# Optional, for a nicer test runner:
+# pytest>=7

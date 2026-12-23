@@ -1,0 +1,32 @@
+# Never commit raw or unsanitized lab data
+archives.json*
+*.json.gz
+*archive-extract*
+_original-evidence/
+_build/
+*.evtx
+ossec.conf
+client.keys
+*.key
+*.pem
+id_*
+.env
+*.secret
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local test output
+/out/
+*.tmp
