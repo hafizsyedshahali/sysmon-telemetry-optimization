@@ -1,0 +1,6 @@
+# ORIGINAL EXECUTED COMMAND, captured verbatim by PowerShell Script Block Logging
+# (Event 4104, record 1604) and forwarded to Wazuh at 2026-12-23T15:47:25.486+0500.
+# Line breaks were not preserved in the forwarded record; text is otherwise verbatim.
+# Kept for provenance only. Use scripts/powershell/ for reusable, safety-checked versions.
+
+$l3RunID = "E2E-L3-" + (Get-Date -Format "yyyyMMdd-HHmmss") $l3Path = "C:\SOC-Lab\Sysmon\$l3RunID" $l3Start = Get-Date  New-Item -ItemType Directory -Path $l3Path -Force  $l3Timer = [System.Diagnostics.Stopwatch]::StartNew()  1..15000 | ForEach-Object {     [System.IO.File]::WriteAllText(         "$l3Path\event-$_.txt",         "SOC Lab Level 3 Telemetry Validation"     ) }  $l3Timer.Stop()  [PSCustomObject]@{     RunID = $l3RunID     FilesCreated = @(Get-ChildItem $l3Path -File).Count     StartTime = $l3Start     DurationSeconds = $l3Timer.Elapsed.TotalSeconds     FilesPerSecond = [math]::Round(         15000 / $l3Timer.Elapsed.TotalSeconds, 2     ) } | Format-List

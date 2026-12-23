@@ -1,0 +1,6 @@
+# ORIGINAL EXECUTED COMMAND, captured verbatim by PowerShell Script Block Logging
+# (Event 4104, record 1586) and forwarded to Wazuh at 2026-12-23T15:42:26.775+0500.
+# Line breaks were not preserved in the forwarded record; text is otherwise verbatim.
+# Kept for provenance only. Use scripts/powershell/ for reusable, safety-checked versions.
+
+$l2RunID = "E2E-L2-" + (Get-Date -Format "yyyyMMdd-HHmmss") $l2Path = "C:\SOC-Lab\Sysmon\$l2RunID"  $l2Start = Get-Date  New-Item -ItemType Directory -Path $l2Path -Force  $l2Timer = [System.Diagnostics.Stopwatch]::StartNew()  1..10000 | ForEach-Object {     [System.IO.File]::WriteAllText(         "$l2Path\event-$_.txt",         "SOC Lab Level 2 Telemetry Validation"     ) }  $l2Timer.Stop()  [PSCustomObject]@{     RunID = $l2RunID     FilesCreated = @(Get-ChildItem $l2Path -File).Count     StartTime = $l2Start     DurationSeconds = $l2Timer.Elapsed.TotalSeconds     FilesPerSecond = [math]::Round(         10000 / $l2Timer.Elapsed.TotalSeconds, 2     ) } | Format-List

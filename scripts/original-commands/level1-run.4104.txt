@@ -1,0 +1,6 @@
+# ORIGINAL EXECUTED COMMAND, captured verbatim by PowerShell Script Block Logging
+# (Event 4104, record 1560) and forwarded to Wazuh at 2026-12-23T15:27:03.681+0500.
+# Line breaks were not preserved in the forwarded record; text is otherwise verbatim.
+# Kept for provenance only. Use scripts/powershell/ for reusable, safety-checked versions.
+
+$runID = "E2E-L1-" + (Get-Date -Format "yyyyMMdd-HHmmss") $testPath = "C:\SOC-Lab\Sysmon\$runID"  New-Item -ItemType Directory -Path $testPath -Force  $e2eStart = Get-Date $timer = [System.Diagnostics.Stopwatch]::StartNew()  1..3000 | ForEach-Object {     [System.IO.File]::WriteAllText(         "$testPath\event-$_.txt",         "SOC Lab E2E Telemetry Validation"     ) }  $timer.Stop()  [PSCustomObject]@{     RunID = $runID     FilesCreated = 3000     StartTime = $e2eStart     DurationSeconds = $timer.Elapsed.TotalSeconds     FilesPerSecond = [math]::Round(         3000 / $timer.Elapsed.TotalSeconds, 2     ) } | Format-List

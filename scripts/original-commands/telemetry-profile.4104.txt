@@ -1,0 +1,6 @@
+# ORIGINAL EXECUTED COMMAND, captured verbatim by PowerShell Script Block Logging
+# (Event 4104, record 1627) and forwarded to Wazuh at 2026-12-23T15:55:57.969+0500.
+# Line breaks were not preserved in the forwarded record; text is otherwise verbatim.
+# Kept for provenance only. Use scripts/powershell/ for reusable, safety-checked versions.
+
+$profileStart = (Get-Date).AddMinutes(-15)  $profileRaw = @(Get-WinEvent -FilterHashtable @{     LogName = 'Microsoft-Windows-Sysmon/Operational'     StartTime = $profileStart })  $profileEvents = @($profileRaw | Where-Object {     -not (         $_.Id -eq 11 -and         $_.Message -match '\\SOC-Lab\\Sysmon\\(E2E-L[123]-|StressTest\\)'     ) })  Write-Host "Total raw events: $($profileRaw.Count)" Write-Host "Non-test events: $($profileEvents.Count)" Write-Host "Excluded test events: $($profileRaw.Count - $profileEvents.Count)"  $profileEvents | Group-Object Id | Sort-Object Count -Descending | Select-Object Count,Name | Format-Table -AutoSize

@@ -1,0 +1,6 @@
+# ORIGINAL EXECUTED COMMAND, captured verbatim by PowerShell Script Block Logging
+# (Event 4104, record 1958) and forwarded to Wazuh at 2026-12-23T16:26:32.879+0500.
+# Line breaks were not preserved in the forwarded record; text is otherwise verbatim.
+# Kept for provenance only. Use scripts/powershell/ for reusable, safety-checked versions.
+
+$cleanupTargets = @(     Get-ChildItem "C:\SOC-Lab\Sysmon" -Directory |     Where-Object {         $_.Name -match '^(E2E-L[123]-\d{8}-\d{6}|REGRESSION-\d{8}-\d{6}|StressTest)$'     } )  $cleanupTargets | ForEach-Object {     [PSCustomObject]@{         Directory = $_.Name         Files = @(Get-ChildItem $_.FullName -File -Recurse).Count         FullPath = $_.FullName     } } | Format-Table -AutoSize  Write-Host "Directories identified: $($cleanupTargets.Count)"
