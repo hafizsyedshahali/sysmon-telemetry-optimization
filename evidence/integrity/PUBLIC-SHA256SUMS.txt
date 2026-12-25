@@ -1,4 +1,4 @@
-13556274af43bfcc51ec902e9daa9edf440cae60078a4880f245cb7565323ce2  ./README.md
+92e31ea1f66782cfbdf13b1046b6cf85cd6bfab3de88275ca93afbf7713dbe11  ./README.md
 de76925209866a3308a05f44375ba29ebf34dc406fe88ccf8fa8cfee1e0d2f76  ./benchmarks/benchmark-after-buffer.txt
 07995f73b974beff492370538312aa39625b9e91acb90b1a92f1ba3b396f9758  ./benchmarks/benchmark-before.txt
 844e536cf27b50e473b5a18f734a26b44f1f6c9e308018945e12d89cbe09004d  ./benchmarks/benchmark-final-distribution.csv
@@ -11,7 +11,7 @@ a1e7987cefbdcebf72707519e8cbc0ce77064de4ab2b221cdf17d1f42def1716  ./filtering-as
 6d842deab92dc04d2b3e2b4c88215350588ffa20ab7f68a915af9ac4791439a0  ./filtering-assessment/telemetry-profile-pre-filter.csv
 56585470a34fad14f7c8085fc496a23ed75fe82577ec547db9b6b2ef8b05f315  ./integrity/original-server-SHA256SUMS.txt
 8b23738c63f7d247fce4be27a52c9d7fd9e09789081c2245dec8a370edfb7d66  ./integrity/original-windows-evidence-sha256.csv
-6c64d7af5312ff8deafbb493549ca1622bd298a8e5c10b7555a2a086559bc789  ./integrity/provenance-map.csv
+4525f06d3a32c5655e065c922a5faee6f6281c7e05453c1947720bab29fa7e08  ./integrity/provenance-map.csv
 91910c89da5482718abbb902b31a1fd28a90bcab90b4bd61c1d8c9aab3cb00db  ./stress-tests/level1/e2e-level1-local-events.csv
 fbba6b4eee6bcbfbc93cfc855d2abfd14000f3ae75020560068e45cc7ea7e83f  ./stress-tests/level1/e2e-level1-recordids.txt
 d09f1e964ca51e4f398f4b89c911296b650bdc3b9f8a7274638923da43ef116c  ./stress-tests/level1/e2e-level1-results.txt
@@ -37,6 +37,6 @@ ebbf07f06b3f43b7664b21e35126f18d3d16eb4df1aee9d3df1585075f77c491  ./stress-tests
 a153c310b6fe1175737d5758cd1cf4cc07b8faf9f3456d78724614ebbfcd1d42  ./telemetry-validation/regression-final-manifest.csv
 e1c0792f21dd74bab8b632a19b9b867665893297335afbf33b6d61d688c1325c  ./telemetry-validation/regression-final-manifest.json
 df6b3d648324989d2b008c50e82aa0e19fa4019ad3675ed69b2641e02e0bda66  ./telemetry-validation/regression-final-reconciliation.txt
-5682d02a000fb4b60a031332a5656811184c17996618313963bdd4fc69ccaf42  ./telemetry-validation/regression-local-evidence.csv
+1f8684adaeba1d5b9d7ec88e373a9f9f22b3fb6c937abc876ac940c08bf6776b  ./telemetry-validation/regression-local-evidence.csv
 5993bc3f5ee0a78de27fd28fe0edc8453f2b94717732d1ecfe3f4c85cf2f60a1  ./telemetry-validation/regression-local-results.csv
 335fb2b57b60fdb64814228710bf818a63e281e5dda71841d683554067d2b400  ./telemetry-validation/regression-pipe-evidence.csv

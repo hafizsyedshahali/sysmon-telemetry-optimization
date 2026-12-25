@@ -87,6 +87,7 @@ cd evidence && shasum -a 256 -c integrity/PUBLIC-SHA256SUMS.txt
 | Other lab IPs | `<lab-ip>` |
 | Machine-specific GUIDs (process, logon, interface, script block) | Consistent pseudonyms `GUID-NN`, so related records still correlate |
 | Wazuh agent ID | `<windows-agent>` |
+| Logon session ID | `<logon-id>` |
 
 Public values were kept unchanged:
 

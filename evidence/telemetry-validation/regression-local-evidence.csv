@@ -71,7 +71,7 @@ CommandLine: ""C:\WINDOWS\system32\cmd.exe"" /c ""echo REGRESSION-20261223-16011
 CurrentDirectory: C:\WINDOWS\system32\
 User: <host>\<user>
 LogonGuid: {GUID-03}
-LogonId: 0xE41F6
+LogonId: <logon-id>
 TerminalSessionId: 1
 IntegrityLevel: High
 Hashes: SHA256=27ECB7025769382B16D5355983E8990F027D9F1F51C815B866B9A67CB234B4AE
